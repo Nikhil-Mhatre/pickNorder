@@ -1,6 +1,6 @@
-import type { InventoryStockEvent } from '../../shared/types/events/inventory.stock.events.js';
-import { logger } from '../../shared/utils/logger.js';
-import { stockAdjuster } from './inventory.service.js';
+import type { InventoryStockEvent } from '../shared/types/events/inventory.stock.events.js';
+import { logger } from '../shared/utils/logger.js';
+import { stockAdjuster } from './kafka.service.js';
 
 export async function handleStock(event: InventoryStockEvent): Promise<void> {
   const { eventId, data, eventType } = event;

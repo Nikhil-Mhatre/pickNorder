@@ -1,6 +1,6 @@
-import { kafka } from '../../config/kafka.config.js';
-import { env } from '../../config/env.js';
-import { logger } from '../../utils/logger.js';
+import { kafka } from '../shared/config/kafka.config.js';
+import { env } from '../shared/config/env.js';
+import { logger } from '../shared/utils/logger.js';
 import {
   INVENTORY_STOCK_TOPIC,
   INVENTORY_STOCK_CONSUMER_GROUP,
@@ -8,8 +8,8 @@ import {
   PRODUCT_OUT_OF_STOCK_EVENT_TYPE,
   PRODUCT_RESTOCKED_EVENT_TYPE,
   type InventoryStockEvent,
-} from '../../types/events/inventory.stock.events.js';
-import { handleStock } from '../../../modules/inventory/stock-handlers.js';
+} from '../shared/types/events/inventory.stock.events.js';
+import { handleStock } from './kafka.controller.js';
 
 const consumer = kafka.consumer({
   groupId: INVENTORY_STOCK_CONSUMER_GROUP,

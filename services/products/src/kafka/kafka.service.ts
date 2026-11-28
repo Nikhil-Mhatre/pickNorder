@@ -1,9 +1,9 @@
-import { db } from '../../prisma/db.js';
-import { AppError } from '../../shared/errors/app-error.js';
+import { db } from '../prisma/db.js';
+import { AppError } from '../shared/errors/app-error.js';
 import {
   PRODUCT_OUT_OF_STOCK_EVENT_TYPE,
   PRODUCT_RESTOCKED_EVENT_TYPE,
-} from '../../shared/types/events/inventory.stock.events.js';
+} from '../shared/types/events/inventory.stock.events.js';
 
 type StockEventType = typeof PRODUCT_OUT_OF_STOCK_EVENT_TYPE | typeof PRODUCT_RESTOCKED_EVENT_TYPE;
 
